@@ -7,7 +7,7 @@
         <link href="CSS/projects.css" rel="stylesheet">
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        <title>Projects — Garvit Agrawal</title>
+        <title>Projects - Garvit Agrawal</title>
     </head>
 
 
@@ -58,12 +58,64 @@
                         <li><button type="button" aria-pressed="false">ESP32</button></li>
                         <li><button type="button" aria-pressed="false">SENSOR FUSION</button></li>
                         <li><button type="button" aria-pressed="false">HTTP</button></li>
+                        <li><button type="button" aria-pressed="false">PYTHON</button></li>
+                        <li><button type="button" aria-pressed="false">FASTAPI</button></li>
+                        <li><button type="button" aria-pressed="false">WEBSOCKET</button></li>
+                        <li><button type="button" aria-pressed="false">MONGODB</button></li>
+                        <li><button type="button" aria-pressed="false">SQL</button></li>
+                        <li><button type="button" aria-pressed="false">FULL-STACK</button></li>
+                        <li><button type="button" aria-pressed="false">REAL-TIME</button></li>
+                        <li><button type="button" aria-pressed="false">SECURITY</button></li>
+                        <li><button type="button" aria-pressed="false">EMBEDDED</button></li>
                     </ul>
 
                     <button id="clrBtn" class="clear-btn">Clear all</button>
                 </section>
 
                 <div class="projects-grid">
+
+                    <section class="project-box" id="t3-arena">
+                        <ul>
+                            <li>PYTHON</li>
+                            <li>FASTAPI</li>
+                            <li>WEBSOCKET</li>
+                            <li>MONGODB</li>
+                            <li>SQL</li>
+                            <li>FULL-STACK</li>
+                            <li>REAL-TIME</li>
+                        </ul>
+
+                        <h2>T3-Arena</h2>
+                        <p>CS6.201 · SEMESTER 2 · PROF. ANIL KUMAR NELAKANTI & PROF. ANOOP M. NAMBOODIRI</p>
+
+                        <h4>WHAT IT DOES</h4>
+                        <p>
+                            Multiplayer Tic-Tac-Toe with face-recognition login and an ELO rating system. You sign up with your face, join a room, and play in real time over WebSockets. Ratings update after each game. The backend is FastAPI with async WebSocket handling, and the data sits across PostgreSQL (users, ratings) and MongoDB (game logs, face encodings). Deployed on Vercel and Hugging Face Spaces.
+                        </p>
+
+                        <h4>WHY I BUILT IT</h4>
+                        <p>
+                            CS6.201 course project - my first time building something multiple people use simultaneously. The multiplayer side forced me to think about room allocation and state sync in ways single-user apps just don't. Face recognition started as a stretch goal but ended up teaching me the most.
+                        </p>
+
+                        <h4>WHAT I'D DO DIFFERENTLY</h4>
+                        <p>
+                            No graceful reconnection yet - if someone drops mid-game, it just stalls. Heartbeat pings and a timeout forfeit would fix that. I'd also move face recognition to a background worker so it stops blocking the event loop during login.
+                        </p>
+
+                        <h4>TECHNOLOGY TRADEOFFS</h4>
+                        <p>
+                            Two databases means two connection pools and two things that can break. PostgreSQL's JSONB columns could probably replace MongoDB here, but at the time it felt cleaner to separate structured and unstructured data. FastAPI over Flask was an easy call - native async matters when you're holding open dozens of WebSocket connections.
+                        </p>
+
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/T3-Arena" target="_blank">GitHub →</a>
+                            <a href="https://project-4fg4v.vercel.app/HTML/login.html" target="_blank">Try it live →</a>
+                        </div>
+
+                    </section>
+
+
 
                     <section class="project-box" id="twixt">
                         <ul>
@@ -77,26 +129,69 @@
 
                         <h4>WHAT IT DOES</h4>
                         <p>
-                            A fully playable command-line version of Twixt — a two-player strategy board game where each player places pegs and links them to build a connected path across the board. The program handles move validation, player state, and board rendering in the terminal, updating the display after every turn without flicker. Win detection runs depth-first search on the graph of each player's connections to find a valid path from one side to the other.
+                            CLI version of Twixt - a two-player strategy game where you place pegs and try to connect a path across the board before your opponent does. Handles move validation, flicker-free board rendering, and win detection using DFS on the connection graph.
                         </p>
 
                         <h4>WHY I BUILT IT</h4>
                         <p>
-                            First semester project in CS0.101. It was the first time I applied graph algorithms to something that actually moved — seeing DFS run on a live board state made the theory feel real in a way that textbook problems don't quite manage.
+                            First semester project for CS0.101. Seeing DFS actually decide a game in real time made graph algorithms click in a way textbook problems never quite did.
                         </p>
 
                         <h4>WHAT I'D DO DIFFERENTLY</h4>
                         <p>
-                            The board rendering was the most time-consuming part. Drawing the grid with raw - and | characters in a loop got messy fast — any layout change meant rewriting the whole rendering logic. I'd build a proper abstraction layer for the display from the start, separate from the game state, so they can change independently.
+                            The rendering logic was tightly coupled to the game state - changing how the board looks meant rewriting half the code. I'd separate display from logic from day one.
                         </p>
 
                         <h4>TECHNOLOGY TRADEOFFS</h4>
                         <p>
-                            DFS is correct for win detection but re-runs on every move, which is fine for a 24×24 board. For a larger variant you'd want an incremental union-find approach instead. I also used a 2D array for the board — simpler than a graph adjacency list, but meant a lot of index arithmetic throughout the code.
+                            DFS re-runs on every move, which is fine for a 24×24 board but wouldn't scale. Union-find would be smarter for larger variants. The 2D array was simpler than an adjacency list but led to a lot of index arithmetic.
                         </p>
 
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/Twixt_Game" target="_blank">GitHub →</a>
+                        </div>
+
                     </section>
-                    
+
+
+
+                    <section class="project-box" id="bank-vault">
+                        <ul>
+                            <li>IOT</li>
+                            <li>ESP32</li>
+                            <li>SECURITY</li>
+                            <li>EMBEDDED</li>
+                            <li>REAL-TIME</li>
+                        </ul>
+
+                        <h2>Intelligent Bank Vault Security System</h2>
+                        <p>CS3.303 · SEMESTER 2 · PROF. SURESH PURINI & PROF. KAVITA VEMURI</p>
+
+                        <h4>WHAT IT DOES</h4>
+                        <p>
+                            ESP32-based vault security system. Motion sensors and access verification modules feed into a logic-gated authorisation protocol that decides whether an access attempt is legitimate or an intrusion. A web interface shows sensor status and intrusion logs in real time.
+                        </p>
+
+                        <h4>WHY I BUILT IT</h4>
+                        <p>
+                            CS3.303 course project. Combining multiple sensors into one access decision was the interesting part - each alone only gives you half the picture. First time a bug had a physical consequence too.
+                        </p>
+
+                        <h4>WHAT I'D DO DIFFERENTLY</h4>
+                        <p>
+                            Sensor thresholds are hardcoded in firmware - I'd make them remotely configurable. MQTT instead of HTTP polling for the dashboard. SD card logging for when the network drops.
+                        </p>
+
+                        <h4>TECHNOLOGY TRADEOFFS</h4>
+                        <p>
+                            A long sensor read can stall the web response - FreeRTOS tasks would fix that. The logic-gated approach is rigid but explainable, which matters for security.
+                        </p>
+
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/Shalimar-Vault-project" target="_blank">GitHub →</a>
+                        </div>
+
+                    </section>
 
 
 
@@ -113,23 +208,27 @@
 
                         <h4>WHAT IT DOES</h4>
                         <p>
-                            A persistent music library simulation that stores songs and playlists across sessions using CSV files. Supports full CRUD operations — adding, removing, updating, and searching songs. Playlists are stored as circular doubly linked lists for efficient forward and backward traversal, and all memory is managed manually with malloc and free.
+                            A music library that persists across sessions using CSV files. Full CRUD - add, remove, update, search songs. Playlists use circular doubly linked lists for forward/backward traversal, and all memory is managed by hand with malloc and free.
                         </p>
 
                         <h4>WHY I BUILT IT</h4>
                         <p>
-                            Another CS0.101 project, but this one landed at exactly the right moment — I'd just learned file handling, and suddenly here was a real use case for it. Reading and writing structured data to disk, parsing CSV records, managing memory across sessions. It clicked in a way it wouldn't have as a standalone exercise.
+                            CS0.101 project that landed right after I learned file handling. Suddenly there was a real reason to read and write structured data to disk. It clicked in a way a standalone exercise never would have.
                         </p>
 
                         <h4>WHAT I'D DO DIFFERENTLY</h4>
                         <p>
-                            The CSV parser was character-by-character and broke on edge cases — song names with commas in them would corrupt the parse entirely. I'd write a proper quoted-field parser from the start, or at least add a delimiter escape scheme. Also, circular doubly linked lists are great for traversal but O(n) for search — a hash map would be faster if the library grew large.
+                            The CSV parser broke on song names with commas - a proper quoted-field parser from the start would've saved hours. Circular linked lists are great for traversal but O(n) for search; a hash map would scale better.
                         </p>
 
                         <h4>TECHNOLOGY TRADEOFFS</h4>
                         <p>
-                            Manual memory management with malloc/free gave precise control but required tracking every allocation. One missed free and the library would leak memory with every session. The circular doubly linked list structure was good for playlist operations but overkill for a simple song index.
+                            Manual memory management gives you control but demands discipline - miss one free and you leak memory every session. The circular doubly linked list was a good fit for playlists but overkill for a simple song index.
                         </p>
+
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/C-Unplugged_Music_Player" target="_blank">GitHub →</a>
+                        </div>
 
                     </section>
                     
@@ -149,22 +248,22 @@
 
                         <h4>WHAT IT DOES</h4>
                         <p>
-                            An IoT system that monitors water level in a container using three sensors: an HC-SR04 ultrasonic sensor measures distance to the water surface, an analogue water level sensor provides a reference ADC reading, and an IR sensor detects whether the container is even present. The two main sensors are calibrated against each other using linear regression, and the processed data is transmitted over Wi-Fi via HTTP to ThingSpeak for remote monitoring.
+                            Monitors water level using three sensors - ultrasonic for distance, analogue for reference, IR for container presence. The two main sensors are calibrated against each other with linear regression, and readings go to ThingSpeak over Wi-Fi for remote monitoring.
                         </p>
 
                         <h4>WHY I BUILT IT</h4>
                         <p>
-                            Lab mini-project for our IoT course. The sensor fusion aspect was genuinely interesting — the ultrasonic sensor alone gave noisy readings due to surface reflections, and combining it with the analogue reference made the system significantly more stable. Watching data appear on ThingSpeak in real time from a physical device was a different kind of satisfying from pure software work.
+                            IoT course mini-project. The ultrasonic sensor alone was noisy - combining it with an analogue reference made things noticeably more stable. Watching real data from a physical device appear on a dashboard hit differently from pure software work.
                         </p>
 
                         <h4>WHAT I'D DO DIFFERENTLY</h4>
                         <p>
-                            The linear regression calibration was computed manually from 10 data points — not a lot. I'd automate the calibration process and take more samples. I'd also add a moving average filter on the ultrasonic readings to smooth out the reflection noise rather than relying on calibration to paper over it. For deployment beyond a lab, MQTT would replace HTTP — it's designed for unreliable networks and handles reconnections better than raw HTTP over Wi-Fi.
+                            Calibration was manual, from just 10 data points. I'd automate it and add a moving average filter instead of relying on regression to smooth things out. For anything beyond a lab, MQTT over HTTP - it handles flaky connections much better.
                         </p>
 
                         <h4>TECHNOLOGY TRADEOFFS</h4>
                         <p>
-                            Using two sensors instead of one adds cost and wiring complexity, but the accuracy improvement was worth it in this case — the ultrasonic sensor alone had measurement errors of several centimetres near the water surface. The ESP32 over Wi-Fi is convenient for prototyping but power-hungry for a device that should ideally run for months on battery.
+                            Two sensors add wiring complexity but the accuracy gain was worth it - the ultrasonic sensor alone had errors of several centimetres near the surface. The ESP32 is great for prototyping but too power-hungry for a device that should run on battery for months.
                         </p>
                     </section>
                 </div>
