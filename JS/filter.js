@@ -13,6 +13,7 @@ function applyFilter() {
 
 
     let count=0;
+    let firstVisible=null;
 
     proj_box.forEach(card => {
         let cardTags=[];
@@ -33,8 +34,19 @@ function applyFilter() {
         }
 
         card.style.display=matches ? "" : "none";
-        if (matches) count++;
+        card.classList.remove("full-width");
+        
+        if (matches) {
+            count++;
+            if (!firstVisible) {
+                firstVisible=card;
+            }
+        }
     });
+
+    if (count % 2 !== 0 && firstVisible) {
+        firstVisible.classList.add("full-width");
+    }
 
     no_match.style.display = (count===0) ? "block" : "none";
 };

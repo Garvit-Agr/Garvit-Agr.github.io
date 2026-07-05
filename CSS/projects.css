@@ -92,7 +92,7 @@
     align-items: start;
 }
 
-#t3-arena {
+.full-width {
     grid-column: 1 / 3;
 }
 
@@ -181,7 +181,7 @@
         grid-template-columns: 1fr;
     }
     
-    #t3-arena {
+    .full-width {
         grid-column: 1/2;
     }
 
