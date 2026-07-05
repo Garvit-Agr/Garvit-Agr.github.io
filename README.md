@@ -1,46 +1,54 @@
-# Introduction to Software Systems S26 
+# Garvit-Agr.github.io
 
-## Personal Web Presence - Assignment 2
+My personal website. Started life as an ISS course assignment in Spring 2026, but I liked how it turned out enough to keep building on it. It is now my actual portfolio.
 
-**Garvit Agrawal**<br>
-IIIT Hyderabad · Introduction to Software Systems · Spring 2026
-
----
-
-### Live URL
-
-https://Garvit-Agr.github.io
+Live at [Garvit-Agr.github.io](https://Garvit-Agr.github.io)
 
 ---
 
-### Typographic Pairing
+### What it is
 
-Cormorant Garamond (display) + Figtree (body)
+Four pages: home, about, projects, contact. Static HTML/CSS/JS, no frameworks, no build step. Hosted on GitHub Pages.
 
-I wanted headings that felt personal, not product-page. Cormorant is a high-contrast serif - considered, slightly old-world. Figtree is geometric and clean, good at small sizes. The contrast between them handles hierarchy without me needing to lean on size or weight as hard. Right tone for a site about a person, not a startup.
-
----
-
-### Animation Justifications
-
-**Hero entrance:** Elements slide up with a staggered delay - label, name, intro, buttons, in that order. Stops the page from dumping everything at once and gives the eye something to follow.
-
-**Scroll-triggered section:** The projects section fades in as you scroll to it via Intersection Observer. It confirms something new is appearing rather than the content just snapping into existence.
-
-**Nav underline:** `::after` grows `width: 0 → 100%` with `transition: width 0.3s ease`. The slow start and soft landing suits a small element - `ease-out` at this scale felt twitchy.
-
-**Card hover:** Cards lift slightly with a deeper shadow on hover. It signals they're clickable without needing a cursor change or a label.
+The projects page has a tag-based filter that uses AND logic and syncs with the URL, so filtered views survive a page refresh. The about page has a collapsible timeline that uses event delegation and CSS max-height transitions.
 
 ---
 
-### JS Features
+### Stack
 
-**Group A: A1 - Filterable & Bookmarkable Project Index** (`JS/filter.js`)
+- HTML, CSS, vanilla JS
+- Cormorant Garamond + Figtree (Google Fonts)
+- Dark/light theme toggle with localStorage persistence
+- Intersection Observer for scroll-triggered animations
+- GitHub Pages for hosting
 
-Multi-tag AND filter - selecting C and ALGORITHMS only shows cards that have both. Active tags go into the URL as `?tags=c,algorithms` via `history.pushState`, so filtered views survive a refresh. On load the script reads `URLSearchParams` and restores the filter.
+---
 
-**Group B: B2 - Collapsible Timeline** (`JS/timeline.js`)
+### Structure
 
-One listener on the `<ul>` instead of one per item. Clicks bubble up, the script toggles `max-height` on the `<div>` below the button to slide it open, collapses whatever was previously open, and updates `aria-expanded`. The `max-height` approach means hardcoding a pixel ceiling in CSS, but it keeps animation logic out of JS entirely - worth it.
+```
+.
+├── index.html          Home
+├── about.html          About + timeline
+├── projects.html       Projects + tag filter
+├── contact.html        Contact
+├── CSS/
+│   ├── base.css        Design tokens, reset, shared styles
+│   ├── index.css       Home page
+│   ├── about.css       About page
+│   ├── projects.css    Projects page
+│   └── contact.css     Contact page
+└── JS/
+    ├── theme.js        Dark/light toggle
+    ├── filter.js       Tag filter + URL sync
+    ├── timeline.js     Collapsible timeline
+    └── scroll.js       Scroll-triggered fade-in
+```
+
+---
+
+### Running locally
+
+Open `index.html` in a browser. There is no build step.
 
 ---
