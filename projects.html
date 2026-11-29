@@ -67,12 +67,143 @@
                         <li><button type="button" aria-pressed="false">REAL-TIME</button></li>
                         <li><button type="button" aria-pressed="false">SECURITY</button></li>
                         <li><button type="button" aria-pressed="false">EMBEDDED</button></li>
+                        <li><button type="button" aria-pressed="false">DISTRIBUTED SYSTEMS</button></li>
+                        <li><button type="button" aria-pressed="false">NETWORKING</button></li>
+                        <li><button type="button" aria-pressed="false">MULTITHREADING</button></li>
+                        <li><button type="button" aria-pressed="false">OPERATING SYSTEMS</button></li>
+                        <li><button type="button" aria-pressed="false">KERNEL</button></li>
+                        <li><button type="button" aria-pressed="false">MACHINE LEARNING</button></li>
+                        <li><button type="button" aria-pressed="false">EDGE AI</button></li>
+                        <li><button type="button" aria-pressed="false">ANDROID</button></li>
+                        <li><button type="button" aria-pressed="false">SWIFT</button></li>
+                        <li><button type="button" aria-pressed="false">MACOS</button></li>
                     </ul>
 
                     <button id="clrBtn" class="clear-btn">Clear all</button>
                 </section>
 
                 <div class="projects-grid">
+
+                    <section class="project-box" id="cluster">
+                        <ul>
+                            <li>C</li>
+                            <li>DISTRIBUTED SYSTEMS</li>
+                            <li>NETWORKING</li>
+                            <li>MULTITHREADING</li>
+                        </ul>
+
+                        <h2>Distributed Compute Cluster</h2>
+                        <p>CS3.301 · SEMESTER 3 · PROF. DEEPAK GANGADHARAN</p>
+
+                        <h4>WHAT IT DOES</h4>
+                        <p>
+                            A job scheduler for a small cluster, written in C. A central scheduler, worker nodes and a CLI client talk over a custom binary TCP protocol, and workers find the scheduler through UDP broadcast. Workers send a heartbeat every 2 seconds. Miss three and the node is marked dead and its jobs are requeued elsewhere. On top of that sit priority scheduling with aging, a per-user core quota, preemption, job dependencies, cron jobs, a SHA-256-keyed binary cache on each worker, and checkpoints that let a running job move to another machine.
+                        </p>
+
+                        <h4>WHY I BUILT IT</h4>
+                        <p>
+                            OSN course project, and the first time the networking half and the OS half of the course had to work together in one program.
+                        </p>
+
+                        <h4>WHAT I'D DO DIFFERENTLY</h4>
+                        <p>
+                            Every connection gets its own thread. Fine for a handful of workers, but a poll loop would hold up better with many clients. Checkpoints are picked up by polling each job's state file every 500 ms, and watching the file for changes would be quicker and cheaper.
+                        </p>
+
+                        <h4>TECHNOLOGY TRADEOFFS</h4>
+                        <p>
+                            A custom binary protocol meant writing framing and parsing by hand, but a fixed header keeps every message small and easy to decode. Preemption only touches jobs marked preemptible, so long-running work can opt out.
+                        </p>
+
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/distributed-compute-cluster" target="_blank">GitHub →</a>
+                        </div>
+
+                    </section>
+
+
+
+                    <section class="project-box" id="aqi">
+                        <ul>
+                            <li>PYTHON</li>
+                            <li>MACHINE LEARNING</li>
+                            <li>EDGE AI</li>
+                            <li>ANDROID</li>
+                            <li>EMBEDDED</li>
+                        </ul>
+
+                        <h2>Camera-Based Air Quality Estimation on an Edge NPU</h2>
+                        <p>EC3.202 · SEMESTER 3 · PROF. SACHIN CHAUDHARI</p>
+
+                        <h4>WHAT IT DOES</h4>
+                        <p>
+                            Classifies air quality into the 6 CPCB AQI categories from front and rear dashcam images plus temperature and humidity. Two ResNet-50 branches feed a 6-layer Transformer, and a gradient-boosted tree model on 12 haze features votes alongside it. The network runs INT8 on the Snapdragon Hexagon NPU of a Qualcomm QIDK inside an Android app, at about 1.5 ms per view and 43 ms per full reading. Accuracy went from 64.4% to 77.8%.
+                        </p>
+
+                        <h4>WHY I BUILT IT</h4>
+                        <p>
+                            Monitoring stations cost INR 40 lakh to 1.6 crore each and cheap sensors drift. We wanted to see how far camera images alone could go.
+                        </p>
+
+                        <h4>WHAT I'D DO DIFFERENTLY</h4>
+                        <p>
+                            The dataset's photos are 5 to 10 seconds apart and the standard split is random, so test images look a lot like training ones. On whole days the model never saw, accuracy drops to about 62%. I'd split by day from the start. That gap is why we drove 9.6 km with a dashcam and an ESP32 sensor node to collect our own data.
+                        </p>
+
+                        <h4>TECHNOLOGY TRADEOFFS</h4>
+                        <p>
+                            INT8 on the NPU matched FP32 on a laptop (71.8% vs 71.3%), so quantising cost nothing here. Plenty of ideas took time without paying off: MobileNetV3, YOLO vehicle counts, stacking, W8A16 and FP16. The hand-built haze features added the last 2.3 points.
+                        </p>
+
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/AQI_detection_using_camera" target="_blank">GitHub →</a>
+                            <!-- TODO: swap for the actual LinkedIn post link -->
+                            <a href="https://www.linkedin.com/in/garvit-agr/" target="_blank">LinkedIn post →</a>
+                        </div>
+
+                    </section>
+
+
+
+                    <section class="project-box" id="xv6">
+                        <ul>
+                            <li>C</li>
+                            <li>OPERATING SYSTEMS</li>
+                            <li>KERNEL</li>
+                        </ul>
+
+                        <h2>xv6 Kernel Extensions</h2>
+                        <p>CS3.301 · SEMESTER 3 · PROF. DEEPAK GANGADHARAN</p>
+
+                        <h4>WHAT IT DOES</h4>
+                        <p>
+                            Changes to the xv6 teaching kernel on RISC-V, run in QEMU. A 4-level MLFQ scheduler (1, 4, 8 and 16-tick slices, a boost every 48 ticks) replaces round-robin and cuts average response time by 50%. fork uses copy-on-write with per-page reference counts, sigalarm runs a user handler every n ticks, and symbolic links follow up to 10 hops before giving up.
+                        </p>
+
+                        <h4>WHY I BUILT IT</h4>
+                        <p>
+                            OSN assignments. Copy-on-write was the tricky one: a reference count that's off by one shows up much later, as a corrupted page in some other process.
+                        </p>
+
+                        <h4>WHAT I'D DO DIFFERENTLY</h4>
+                        <p>
+                            The benchmarks came from my own user-space workloads. I'd test against a wider mix of CPU-bound and I/O-bound jobs before trusting the 12% and 50% numbers.
+                        </p>
+
+                        <h4>TECHNOLOGY TRADEOFFS</h4>
+                        <p>
+                            The MLFQ doesn't demote a process that yields early. That rewards I/O-bound work, but it also lets a process game the scheduler by yielding just before its slice ends. The 48-tick boost caps how long anything can starve.
+                        </p>
+
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/custom-posix-shell" target="_blank">MLFQ code →</a>
+                            <a href="https://github.com/Garvit-Agr/xv6-extensions-raw-sockets" target="_blank">CoW + alarms →</a>
+                            <a href="https://github.com/Garvit-Agr/xv6-symlinks-and-pthreads" target="_blank">Symlinks →</a>
+                        </div>
+
+                    </section>
+
+
 
                     <section class="project-box" id="t3-arena">
                         <ul>
@@ -90,7 +221,7 @@
 
                         <h4>WHAT IT DOES</h4>
                         <p>
-                            Multiplayer Tic-Tac-Toe with face-recognition login and an ELO rating system. You sign up with your face, join a room, and play in real time over WebSockets. Ratings update after each game. The backend is FastAPI with async WebSocket handling, and the data sits across PostgreSQL (users, ratings) and MongoDB (game logs, face encodings). Deployed on Vercel and Hugging Face Spaces.
+                            Multiplayer Tic-Tac-Toe with face-recognition login and an Elo rating system. You sign up with your face, join a room, and play in real time over WebSockets. Ratings update after each game. The backend is FastAPI with async WebSocket handling, and the data sits across PostgreSQL on Supabase (users, Elo, match history) and MongoDB Atlas (face images). Deployed on Vercel and Hugging Face Spaces.
                         </p>
 
                         <h4>WHY I BUILT IT</h4>
@@ -111,6 +242,120 @@
                         <div class="project-box-links">
                             <a href="https://github.com/Garvit-Agr/T3-Arena" target="_blank">GitHub →</a>
                             <a href="https://project-4fg4v.vercel.app/HTML/login.html" target="_blank">Try it live →</a>
+                            <a href="https://lnkd.in/p/gDstXAkF" target="_blank">LinkedIn post →</a>
+                        </div>
+
+                    </section>
+
+
+
+                    <section class="project-box" id="network">
+                        <ul>
+                            <li>C</li>
+                            <li>NETWORKING</li>
+                            <li>MULTITHREADING</li>
+                        </ul>
+
+                        <h2>Network Programming and Multithreading</h2>
+                        <p>CS3.301 · SEMESTER 3 · PROF. DEEPAK GANGADHARAN</p>
+
+                        <h4>WHAT IT DOES</h4>
+                        <p>
+                            Four pieces of networking and concurrency in C. A peer-to-peer Mastermind game where LAN players find each other through UDP broadcast, with a mode that rebuilds reliable delivery on top of UDP (4-byte chunks, per-chunk ACKs, 100 ms retransmit). A weather client on non-blocking sockets. A parallel Bellman-Ford with a hand-rolled barrier, 3x faster on 4 threads. And an airport simulation where pthreads share state through condition variables and a logical clock.
+                        </p>
+
+                        <h4>WHY I BUILT IT</h4>
+                        <p>
+                            OSN assignments. Rebuilding reliability on UDP made it obvious how much TCP does for free.
+                        </p>
+
+                        <h4>WHAT I'D DO DIFFERENTLY</h4>
+                        <p>
+                            Past 4 threads Bellman-Ford got slower, which I traced to barrier cost and the efficiency cores. Fewer barrier rounds per iteration would be the first fix.
+                        </p>
+
+                        <h4>TECHNOLOGY TRADEOFFS</h4>
+                        <p>
+                            Built-in barriers and atomics weren't allowed, so the barrier is a mutex plus a condition variable. Simple to reason about, but every round wakes every thread.
+                        </p>
+
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/xv6-extensions-raw-sockets" target="_blank">P2P game →</a>
+                            <a href="https://github.com/Garvit-Agr/xv6-symlinks-and-pthreads" target="_blank">Bellman-Ford →</a>
+                        </div>
+
+                    </section>
+
+
+
+                    <section class="project-box" id="shell">
+                        <ul>
+                            <li>C</li>
+                            <li>OPERATING SYSTEMS</li>
+                        </ul>
+
+                        <h2>Custom POSIX Shell</h2>
+                        <p>CS3.301 · SEMESTER 3 · PROF. DEEPAK GANGADHARAN</p>
+
+                        <h4>WHAT IT DOES</h4>
+                        <p>
+                            A Unix shell in C. A finite-automaton parser feeds pipelines of up to 512 commands with file redirection. Each job gets its own process group, the terminal is handed over with tcsetpgrp, Ctrl-C and Ctrl-Z reach the right job, and background jobs are reaped on SIGCHLD. 9 built-ins, including a /proc process inspector and a ptrace-based system call tracer.
+                        </p>
+
+                        <h4>WHY I BUILT IT</h4>
+                        <p>
+                            OSN's first big assignment. Most of the bugs lived in job control, in working out which process group owns the terminal at any moment.
+                        </p>
+
+                        <h4>WHAT I'D DO DIFFERENTLY</h4>
+                        <p>
+                            Limits like input length and pipeline size are fixed at compile time. They're handled safely, but dynamic buffers would remove them.
+                        </p>
+
+                        <h4>TECHNOLOGY TRADEOFFS</h4>
+                        <p>
+                            A hand-written finite automaton is more code than splitting on spaces. In return, quotes, pipes and redirection all fall out of the same state machine.
+                        </p>
+
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/custom-posix-shell" target="_blank">GitHub →</a>
+                        </div>
+
+                    </section>
+
+
+
+                    <section class="project-box" id="fileops">
+                        <ul>
+                            <li>SWIFT</li>
+                            <li>MACOS</li>
+                        </ul>
+
+                        <h2>FileOps</h2>
+                        <p>PERSONAL PROJECT · NOV 2026</p>
+
+                        <h4>WHAT IT DOES</h4>
+                        <p>
+                            A macOS menu-bar app that converts and edits files without them ever leaving the machine. Drag a file, tap Shift or Command, and a wheel opens under the pointer with only what fits that file: formats, tools like compress, trim, crop, merge PDFs or strip metadata, and actions like AirDrop. The result is saved next to the original.
+                        </p>
+
+                        <h4>WHY I BUILT IT</h4>
+                        <p>
+                            Online converters want you to upload your files. I wanted one that never touches the network.
+                        </p>
+
+                        <h4>WHAT I'D DO DIFFERENTLY</h4>
+                        <p>
+                            PDF to Word, PowerPoint and Excel rebuild the layout by estimation, so complex pages don't always come out right. That's the first thing I'd rework.
+                        </p>
+
+                        <h4>TECHNOLOGY TRADEOFFS</h4>
+                        <p>
+                            Bundling FFmpeg covers almost every audio and video format, at the cost of a bigger app and a first Homebrew build of about 5 minutes. It's compiled with networking turned off, so the app still never connects to anything. Apple silicon only.
+                        </p>
+
+                        <div class="project-box-links">
+                            <a href="https://github.com/Garvit-Agr/fileops" target="_blank">GitHub →</a>
                         </div>
 
                     </section>
@@ -286,7 +531,7 @@
                 <nav class="bottom-nav">
                     <a href="mailto:garvitg369@gmail.com">Email</a>
                     <a href="https://github.com/Garvit-Agr" target="_blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/garvit-agrawal-1a56a4377/" target="_blank">LinkedIn</a>
+                    <a href="https://www.linkedin.com/in/garvit-agr/" target="_blank">LinkedIn</a>
                 </nav>
 
             </div>

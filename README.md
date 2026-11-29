@@ -10,7 +10,7 @@ Live at [Garvit-Agr.github.io](https://Garvit-Agr.github.io)
 
 Four pages: home, about, projects, contact. Static HTML/CSS/JS, no frameworks, no build step. Hosted on GitHub Pages.
 
-The projects page has a tag-based filter that uses AND logic and syncs with the URL, so filtered views survive a page refresh. The about page has a collapsible timeline that uses event delegation and CSS max-height transitions.
+The projects page now covers systems work in C (a distributed scheduler, xv6 kernel changes, a shell, networking), an edge ML project, and a few web and IoT builds. It has a tag-based filter that uses AND logic and syncs with the URL, so filtered views survive a page refresh. The about page has a collapsible timeline that uses event delegation and CSS max-height transitions.
 
 ---
 

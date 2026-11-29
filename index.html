@@ -44,7 +44,7 @@
                 <div>
                     <span class="hero-label animate-in" style="--delay: 0ms">CS STUDENT · IIIT HYDERABAD · 2025</span>
                     <h1 class="hero-title animate-in" style="--delay: 150ms">Garvit Agrawal</h1>
-                    <p class="hero-intro animate-in" style="--delay: 300ms">I build things that think - from CLI game engines to sensor fusion systems. Mostly interested in the code nobody sees, the kind that makes everything else run quietly.</p>
+                    <p class="hero-intro animate-in" style="--delay: 300ms">I like knowing what's going on underneath. Lately that's meant a job scheduler that keeps going when machines drop out, a new scheduler inside the xv6 kernel, and an air quality model running on a Snapdragon NPU.</p>
                     <div class="hero-button animate-in" style="--delay: 450ms">
                         <a href="projects.html">View Projects</a>
                         <a href="about.html">About Me</a>
@@ -71,11 +71,12 @@
                 <ul>
                     <li>C / C++</li>
                     <li>Python</li>
-                    <li>HTML · CSS · JS</li>
-                    <li>Git</li>
-                    <li>Data Structures</li>
-                    <li>Algorithms</li>
+                    <li>JavaScript</li>
+                    <li>Systems Programming</li>
+                    <li>Networking</li>
+                    <li>PyTorch</li>
                     <li>Linux / Bash</li>
+                    <li>Git</li>
                 </ul>
             </section>
 
@@ -86,28 +87,33 @@
                     <h3 class="proj-title">Projects</h3>
 
                     <div class="grid">
-                        <article id="t3-arena">
-                            <span class="tags">PYTHON · FASTAPI · WEBSOCKET · MONGODB · SQL · FULL-STACK · REAL-TIME</span>
-                            <h4 class="title">T3-Arena</h4>
-                            <p class="desc">Full-stack multiplayer Tic-Tac-Toe platform with facial-recognition authentication and an ELO rating system. Real-time gameplay over WebSockets, backed by PostgreSQL and MongoDB.</p>
+                        <article id="cluster">
+                            <span class="tags">C · DISTRIBUTED SYSTEMS · NETWORKING · MULTITHREADING</span>
+                            <h4 class="title">Distributed Compute Cluster</h4>
+                            <p class="desc">Job scheduler in C with a custom TCP protocol, heartbeat-based failure detection, priority scheduling with preemption, and checkpoints that let running jobs move between machines.</p>
+                            <a href="https://github.com/Garvit-Agr/distributed-compute-cluster" target="_blank" class="link">GitHub →</a>
+                        </article>
+
+                        <article id="aqi">
+                            <span class="tags">PYTHON · MACHINE LEARNING · EDGE AI · ANDROID</span>
+                            <h4 class="title">Air Quality on an Edge NPU</h4>
+                            <p class="desc">Air quality from dashcam images, running INT8 on a Snapdragon NPU at about 1.5 ms per view. Accuracy went from 64.4% to 77.8%.</p>
                             <div class="card-links">
-                                <a href="https://github.com/Garvit-Agr/T3-Arena" target="_blank" class="link">GitHub →</a>
-                                <a href="https://project-4fg4v.vercel.app/HTML/login.html" target="_blank" class="link">Try it live →</a>
+                                <a href="https://github.com/Garvit-Agr/AQI_detection_using_camera" target="_blank" class="link">GitHub →</a>
+                                <!-- TODO: swap for the actual LinkedIn post link -->
+                                <a href="https://www.linkedin.com/in/garvit-agr/" target="_blank" class="link">LinkedIn post →</a>
                             </div>
                         </article>
 
-                        <article>
-                            <span class="tags">C · ALGORITHMS · GAME</span>
-                            <h4 class="title">Twixt CLI</h4>
-                            <p class="desc">A fully playable command-line version of Twixt. Uses depth-first search to validate win conditions and detect connected paths across the board in real time.</p>
-                            <a href="https://github.com/Garvit-Agr/Twixt_Game" target="_blank" class="link">GitHub →</a>
-                        </article>
-
-                        <article>
-                            <span class="tags">IOT · ESP32 · SECURITY · EMBEDDED · REAL-TIME</span>
-                            <h4 class="title">Intelligent Bank Vault</h4>
-                            <p class="desc">ESP32-based IoT security platform with multi-sensor integration, logic-gated authorisation, intrusion detection, and a live web monitoring interface.</p>
-                            <a href="https://github.com/Garvit-Agr/Shalimar-Vault-project" target="_blank" class="link">GitHub →</a>
+                        <article id="t3-arena">
+                            <span class="tags">PYTHON · FASTAPI · WEBSOCKET · MONGODB · SQL · FULL-STACK · REAL-TIME</span>
+                            <h4 class="title">T3-Arena</h4>
+                            <p class="desc">Full-stack multiplayer Tic-Tac-Toe platform with facial-recognition authentication and an Elo rating system. Real-time gameplay over WebSockets, backed by PostgreSQL and MongoDB.</p>
+                            <div class="card-links">
+                                <a href="https://github.com/Garvit-Agr/T3-Arena" target="_blank" class="link">GitHub →</a>
+                                <a href="https://project-4fg4v.vercel.app/HTML/login.html" target="_blank" class="link">Try it live →</a>
+                                <a href="https://lnkd.in/p/gDstXAkF" target="_blank" class="link">LinkedIn post →</a>
+                            </div>
                         </article>
                     </div>
                 </section>
@@ -124,7 +130,7 @@
                 <nav class="bottom-nav">
                     <a href="mailto:garvitg369@gmail.com">Email</a>
                     <a href="https://github.com/Garvit-Agr" target="_blank">GitHub</a>
-                    <a href="https://www.linkedin.com/in/garvit-agrawal-1a56a4377/" target="_blank">LinkedIn</a>
+                    <a href="https://www.linkedin.com/in/garvit-agr/" target="_blank">LinkedIn</a>
                 </nav>
 
             </div>
